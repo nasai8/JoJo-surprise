@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dff5ff">
+<title>إلى جنع الحلوة 🫦</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --blue:#c8edff;
+  --blue2:#8bd5fa;
+  --deepblue:#438db8;
+  --pink:#ffd5e5;
+  --pink2:#ffb4d0;
+  --white:#fffdfd;
+  --text:#526b83;
+  --purple:#d9d2ff;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'Cairo',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 10% 10%,#ffffff 0 3%,transparent 20%),
+    radial-gradient(circle at 90% 20%,#ffe6f0 0 2%,transparent 22%),
+    linear-gradient(145deg,#dff5ff,#fff0f6 55%,#e8f6ff);
+  overflow-x:hidden;
+}
+
+button { font-family:inherit; cursor:pointer; }
+
+#sky {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.floaty {
+  position:absolute;
+  bottom:-50px;
+  opacity:.65;
+  animation:floatUp linear infinite;
+  font-size:22px;
+}
+
+@keyframes floatUp {
+  from { transform:translateY(0) rotate(0); opacity:0; }
+  15% { opacity:.7; }
+  to { transform:translateY(-115vh) rotate(35deg); opacity:0; }
+}
+
+.sparkle {
+  position:fixed;
+  pointer-events:none;
+  z-index:20;
+  animation:sparkle .8s forwards;
+}
+
+@keyframes sparkle {
+  to { transform:translateY(-45px) scale(0); opacity:0; }
+}
+
+.page {
+  position:relative;
+  z-index:1;
+  display:none;
+  width:min(92%,540px);
+  min-height:100vh;
+  margin:auto;
+  padding:35px 0 55px;
+  text-align:center;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  animation:appear .5s ease;
+}
+
+.page.active { display:flex; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(14px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.card {
+  width:100%;
+  padding:28px 22px;
+  border:2px solid #ffffffb8;
+  border-radius:30px;
+  background:#ffffffc9;
+  box-shadow:0 14px 40px #82b9d326;
+  backdrop-filter:blur(12px);
+}
+
+h1 {
+  color:#e98db5;
+  font-size:clamp(27px,7vw,39px);
+  margin:8px 0;
+  line-height:1.6;
+}
+
+h2 { color:#65acd3; font-size:24px; }
+p { line-height:2; font-size:15px; }
+
+.emoji {
+  font-size:65px;
+  display:block;
+  margin:10px;
+  animation:bob 2.5s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform:translateY(-9px) rotate(4deg); }
+}
+
+.small { font-size:12px; color:#9aaebd; }
+
+.pill {
+  display:inline-block;
+  background:#e5f6ff;
+  color:#6caed0;
+  border-radius:30px;
+  padding:7px 15px;
+  font-size:12px;
+  margin:5px;
+}
+
+.btn {
+  border:0;
+  border-radius:18px;
+  padding:12px 23px;
+  margin:6px;
+  font-size:15px;
+  font-weight:800;
+  color:#52748b;
+  background:linear-gradient(135deg,#c9edff,#e8f7ff);
+  box-shadow:0 5px 0 #acd9ee;
+  transition:.2s;
+}
+
+.btn.pink {
+  background:linear-gradient(135deg,#ffd2e3,#ffe8f1);
+  box-shadow:0 5px 0 #f3b9d0;
+  color:#a75f80;
+}
+
+.btn.white {
+  background:white;
+  box-shadow:0 5px 0 #e8e8f3;
+}
+
+.btn:active {
+  transform:translateY(4px);
+  box-shadow:none;
+}
+
+.btn:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.button-row {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:14px;
+}
+
+.bunny {
+  font-size:72px;
+  filter:drop-shadow(0 5px 5px #b5d8e866);
+}
+
+.progress {
+  width:100%;
+  height:7px;
+  border-radius:20px;
+  background:#e7f1f6;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.progress span {
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#9edcff,#ffb9d5);
+  transition:width .4s;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+
+.tile {
+  min-height:125px;
+  border:2px solid white;
+  border-radius:22px;
+  padding:16px 8px;
+  background:#f1faff;
+  color:#638ca6;
+  box-shadow:0 5px 14px #9cc9dd25;
+  font-weight:800;
+  transition:.2s;
+}
+
+.tile:nth-child(even) {
+  background:#fff0f6;
+  color:#b36e8d;
+}
+
+.tile:active { transform:scale(.96); }
+.tile span { display:block; font-size:34px; margin-bottom:7px; }
+
+/* أظرف الرسائل الأصلية */
+.message-envelope {
+  background:linear-gradient(145deg,#ffd9e8,#fff0f5);
+  border:2px solid white;
+  border-radius:20px;
+  padding:20px 8px;
+  font-size:36px;
+  cursor:pointer;
+}
+
+.message-box {
+  display:none;
+  background:#fff7fb;
+  border:1px dashed #efa9c6;
+  border-radius:20px;
+  padding:20px;
+  margin-top:15px;
+  line-height:2;
+}
+
+.message-box.show {
+  display:block;
+  animation:appear .4s;
+}
+
+.cake { font-size:90px; }
+.candles { font-size:34px; letter-spacing:9px; margin:10px; }
+.candle { cursor:pointer; display:inline-block; transition:.2s; }
+.candle.off { opacity:.3; transform:scale(.8); }
+
+.heart-area {
+  height:220px;
+  background:#edf9ff;
+  border:2px dashed #acd9ef;
+  border-radius:24px;
+  position:relative;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.heart {
+  position:absolute;
+  font-size:30px;
+  border:0;
+  background:transparent;
+  animation:heartFall 3.5s linear forwards;
+}
+
+@keyframes heartFall {
+  from { top:-40px; }
+  to { top:230px; }
+}
+
+.score {
+  color:#e58eae;
+  font-weight:900;
+  font-size:19px;
+}
+
+.timer {
+  font-size:48px;
+  color:#6aafd2;
+  font-weight:900;
+  margin:12px;
+}
+
+.final-letter {
+  font-family:'Amiri',serif;
+  font-size:21px;
+  line-height:2.2;
+  background:linear-gradient(140deg,#fff5fa,#effaff);
+  border:1px solid white;
+  border-radius:22px;
+  padding:22px;
+  text-align:right;
+}
+
+footer {
+  color:#a6b9c6;
+  font-size:11px;
+  margin-top:25px;
+}
+
+/* ===== المقدمة: الظرف السحري ===== */
+
+#p1 {
+  background:radial-gradient(ellipse at 50% 45%,#ffffff99,transparent 65%);
+}
+
+#p1 .card {
+  padding-top:35px;
+  padding-bottom:35px;
+}
+
+.intro-label {
+  color:#8bb9d4;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:22px;
+}
+
+.magic-envelope-scene {
+  position:relative;
+  width:min(310px,85vw);
+  height:220px;
+  margin:20px auto 28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:900px;
+}
+
+.magic-envelope {
+  position:absolute;
+  width:100%;
+  height:175px;
+  bottom:0;
+  background:linear-gradient(145deg,#ffcfdf,#f6aeca);
+  border:3px solid white;
+  border-radius:12px;
+  box-shadow:0 15px 30px #b47b9d35;
+  overflow:visible;
+}
+
+.magic-envelope::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,transparent 49%,#f5b7d0 50%);
+  clip-path:polygon(0 0,100% 0,50% 65%);
+  z-index:3;
+}
+
+.magic-envelope::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(35deg,#f9c3d8,#ffdfeb);
+  clip-path:polygon(0 100%,50% 45%,100% 100%);
+  z-index:4;
+}
+
+.magic-letter-paper {
+  position:absolute;
+  width:86%;
+  height:155px;
+  bottom:30px;
+  left:7%;
+  border-radius:8px;
+  background:#fffdfd;
+  box-shadow:0 3px 15px #8db8ce33;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:transform 1s ease,bottom 1s ease;
+  z-index:2;
+}
+
+.magic-letter-paper span:first-child {
+  color:#e98db5;
+  font-size:25px;
+}
+
+.magic-letter-paper small {
+  color:#86b6d3;
+  font-size:12px;
+}
+
+.magic-envelope-flap {
+  position:absolute;
+  top:0;
+  width:100%;
+  height:100px;
+  background:linear-gradient(145deg,#ffe2ed,#f7b9d1);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform .9s ease;
+  z-index:5;
+}
+
+.magic-wax-seal {
+  position:absolute;
+  width:53px;
+  height:53px;
+  background:radial-gradient(circle at 35% 30%,#ffb7d1,#ed83ae);
+  border:3px solid #fff1f7;
+  border-radius:50%;
+  top:62px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:23px;
+  box-shadow:0 4px 10px #c8759b55;
+  transition:opacity .4s,transform .4s;
+}
+
+.magic-envelope-scene.opened .magic-envelope-flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.magic-envelope-scene.opened .magic-wax-seal {
+  opacity:0;
+  transform:translateX(-50%) scale(0);
+}
+
+.magic-envelope-scene.opened .magic-letter-paper {
+  bottom:105px;
+  transform:translateY(-25px);
+  z-index:6;
+}
+
+.intro-note {
+  opacity:0;
+  transform:translateY(15px);
+  transition:all .8s ease;
+  line-height:2;
+  margin-top:0;
+}
+
+.intro-note.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.open-envelope-btn {
+  margin-top:10px;
+  animation:gentlePulse 2s infinite;
+}
+
+@keyframes gentlePulse {
+  50% { transform:scale(1.04); }
+}
+
+@media (max-width:380px) {
+  .card { padding:22px 15px; }
+  .btn { padding:10px 17px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="sky"></div>
+
+<!-- الصفحة الأولى: الظرف السري -->
+<section class="page active" id="p1">
+  <div class="card">
+    <div class="intro-label">A LITTLE SECRET JUST FOR YOU ✧</div>
+
+    <h1>رسالة سرية لجوجو...</h1>
+    <p>وصلتك رسالة صغيرة، بس ما تنفتح إلا بيد صاحبتها 🎀</p>
+
+    <div class="magic-envelope-scene" id="magicEnvelope">
+      <div class="magic-letter-paper">
+        <span>إلى جوجو الحلوة 🩷</span>
+        <small>رسالة صغيرة من شخص يحبك كثير</small>
+        <span style="font-size:22px;margin-top:8px">♡</span>
+      </div>
+
+      <div class="magic-envelope">
+        <div class="magic-envelope-flap"></div>
+        <div class="magic-wax-seal">♡</div>
+      </div>
+    </div>
+
+    <div class="intro-note" id="introNote">
+      <h2>مفاجأة صغيرة لك!</h2>
+      <p>سويت لك عالم صغير، فيه رسائل وأمنيات وأشياء لطيفة... وكلها لك أنتِ 🩵</p>
+    </div>
+
+    <button class="btn pink open-envelope-btn" id="openEnvelopeBtn" onclick="openSecretEnvelope()">
+      افتحي رسالتك 💌
+    </button>
+
+    <footer>صُنع بحب، وكمية مبالغ فيها من المشاعر.</footer>
+  </div>
+</section>
+
+<!-- سؤال المحبة -->
+<section class="page" id="p2">
+  <div class="card">
+    <span class="emoji">😋</span>
+    <h1>جنع...</h1>
+    <h2>تحبيني؟</h2>
+    <p>انتبهي، هذا سؤال مهم جدًا وممنوع الغش.</p>
+    <div class="button-row">
+      <button class="btn pink" onclick="go(3)">أكيد أحبك! 🩷</button>
+      <button class="btn white" id="noBtn" onclick="moveNo()">لا 🙄</button>
+    </div>
+    <p class="small" id="noText">اختاري بحكمة...</p>
+  </div>
+</section>
+
+<!-- سؤال عيد الميلاد -->
+<section class="page" id="p3">
+  <div class="card">
+    <span class="emoji">🎂</span>
+    <h1>طيب جنع!</h1>
+    <h2>هل اليوم عيد ميلادك؟</h2>
+    <p>لا تخافي، الاجابه مرح تطير الهديه</p>
+    <div class="button-row">
+      <button class="btn pink" onclick="birthday(true)">إيييه! 🎉</button>
+      <button class="btn" onclick="birthday(false)">لا مو اليوم 🩵</button>
+    </div>
+  </div>
+</section>
+
+<!-- الترحيب -->
+<section class="page" id="p4">
+  <div class="card">
+    <span class="emoji" id="welcomeEmoji">🎉</span>
+    <h1 id="welcomeTitle">المفاجأة بدأت!</h1>
+    <p id="welcomeText">هذا المكان الصغير لك أنتِ.</p>
+    <div class="bunny">🐰</div>
+    <button class="btn pink" onclick="go(5)">اكتشفي المكان 🗝️</button>
+  </div>
+</section>
+
+<!-- العالم الرئيسي -->
+<section class="page" id="p5">
+  <div class="progress"><span id="bar"></span></div>
+  <div class="card">
+    <div class="pill">JANA? NO. JANA? NO. JUST JANA—</div>
+    <h1>عالم جوجو الحلو🩵</h1>
+    <p>اختاري بابًا، وكل باب وراه شيء لك.</p>
+    <div class="grid">
+      <button class="tile" onclick="go(6)"><span>💌</span>رسائل سرية</button>
+      <button class="tile" onclick="go(7)"><span>🎂</span>كعكتك</button>
+      <button class="tile" onclick="go(8)"><span>💗</span>لعبة القلوب</button>
+      <button class="tile" onclick="go(9)"><span>☁️</span>ركن الراحة</button>
+      <button class="tile" onclick="go(10)"><span>🌷</span>أشياء أتمنى لك</button>
+      <button class="tile" onclick="go(11)"><span>🎁</span>الرسالة الأخيرة</button>
+    </div>
+    <p class="small">تقدري ترجعي هنا بأي وقت.</p>
+  </div>
+</section>
+
+<!-- الرسائل -->
+<section class="page" id="p6">
+  <div class="card">
+    <span class="emoji">💌</span>
+    <h1>أظرف صغيرة لك</h1>
+    <p>كل ظرف فيه كلام، افتحيهم كلهم!</p>
+    <div class="grid">
+      <div><button class="message-envelope" onclick="reveal(0)">💌</button><p>الظرف الأول</p></div>
+      <div><button class="message-envelope" onclick="reveal(1)">💌</button><p>الظرف الثاني</p></div>
+      <div><button class="message-envelope" onclick="reveal(2)">💌</button><p>الظرف الثالث</p></div>
+      <div><button class="message-envelope" onclick="reveal(3)">💌</button><p>الظرف الرابع</p></div>
+    </div>
+    <div class="message-box" id="letterBox"></div>
+    <button class="btn" onclick="go(5)">رجوع للأبواب</button>
+  </div>
+</section>
+
+<!-- الكعكة -->
+<section class="page" id="p7">
+  <div class="card">
+    <span class="emoji">🎀</span>
+    <h1>كعكة جوجو الخاصة</h1>
+    <p>اضغطي على كل شمعة عشان تطفيها، ولا تنسي تتمني أمنية!</p>
+    <div class="candles" id="candles">
+      <span class="candle" onclick="blow(this)">🕯️</span>
+      <span class="candle" onclick="blow(this)">🕯️</span>
+      <span class="candle" onclick="blow(this)">🕯️</span>
+    </div>
+    <div class="cake">🎂</div>
+    <h2 id="cakeText">لسه باقي الشموع!</h2>
+    <p class="small">الأمنيات الحلوة تستاهل لحظة هدوء.</p>
+    <button class="btn" onclick="go(5)">رجوع للأبواب</button>
+  </div>
+</section>
+
+<!-- لعبة القلوب -->
+<section class="page" id="p8">
+  <div class="card">
+    <span class="emoji">💗</span>
+    <h1>مهمة جمع القلوب!</h1>
+    <p>اضغطي على القلوب قبل ما تختفي. عندك 15 ثانية!</p>
+    <div class="score">القلوب: <span id="score">0</span></div>
+    <div class="heart-area" id="heartArea"></div>
+    <div class="timer" id="gameTimer">15</div>
+    <button class="btn pink" id="startGame" onclick="startGame()">ابدئي اللعبة</button>
+    <p id="gameResult"></p>
+    <button class="btn" onclick="go(5)">رجوع للأبواب</button>
+  </div>
+</section>
+
+<!-- ركن الراحة -->
+<section class="page" id="p9">
+  <div class="card">
+    <span class="emoji">☁️</span>
+    <h1>استراحة صغيرة لجنع</h1>
+    <p>إذا الدراسة ضغطتك، تذكري إنك إنسانة مش آلة وخرا ع الدراسه اشربي مويه عشان كليتك عشان اعرف ابيعها وارتاحي شوي</p>
+    <div class="pill">وقت راحة لطيف</div>
+    <div class="timer" id="restTimer">02:00</div>
+    <button class="btn pink" id="restBtn" onclick="startRest()">ابدئي الاستراحة 🌷</button>
+    <p id="restText">مو لازم تسوي كلشي بنفس الوقت</p>
+    <button class="btn" onclick="go(5)">رجوع للأبواب</button>
+  </div>
+</section>
+
+<!-- الأمنيات -->
+<section class="page" id="p10">
+  <div class="card">
+    <span class="emoji">🌷</span>
+    <h1>أمنيات صغيرة لك</h1>
+    <p>اضغطي على النجمة، وكل مرة بتطلع لك أمنية.</p>
+    <button class="btn pink" style="font-size:35px" onclick="wish()">⭐</button>
+    <div class="message-box show" id="wishBox">أتمنى لك أيامًا خفيفة وجميلة 🩷</div>
+    <button class="btn" onclick="go(5)">رجوع للأبواب</button>
+  </div>
+</section>
+
+<!-- النهاية -->
+<section class="page" id="p11">
+  <div class="card">
+    <span class="emoji">🩵</span>
+    <h1>إلى جنع الحلوة...</h1>
+    <div class="final-letter">
+      يا جنع الحلوة،
+      <br><br>
+      يمكن هذا مجرد موقع صغير بس عمري ما سويا هاض لحد غيرك لانه فش حد مميز بحياتك الا انتي.
+      <br><br>
+      أتمنى تضحكي كثير، وتحققي الأشياء اللي تتمنيها، وتعدّي أيام الاختبارات على خير، وتلاقي دائمًا سببًا يخليك مبسوطة حتى لو كان اكل.
+      <br><br>
+      لا تضغطي على نفسك زيادة، ولا تنسي إنك قدها.
+      <br><br>
+      خليكِ دائمًا بنفس روحك الحلوة، ولا تتغيري علي لاني بذبحك
+      <br><br>
+      <span style="color:#e58db5">من نجمه يلي تحب تشوفك فرحانهة 🎀</span>
+    </div>
+    <span class="emoji">🐰</span>
+    <button class="btn pink" onclick="go(5)">أرجع أكتشف من جديد!</button>
+    <button class="btn white" onclick="celebrate()">احتفال أخير! 🎉</button>
+  </div>
+</section>
+
+<script>
+/* الرسائل */
+const messages = [
+  "أول شيء: لا تنسي إن وجودك بحد ذاته نعمه حلت علي وحامده ربي عوجودك🩷",
+  "ثاني شيء: لا تقارني نفسك بأحد كل شخص له عيوبه بس عيوبك بعيوني جمال☁️",
+  "ثالث شيء: أتمنى تضحكي اليوم ضحكة من قلبك، بدون أي سبب حتى. 🌷",
+  "رابع شيء: مهما كان اختبارك اليوم اعرفي اني فخوره فيك وبدرجتك 🐰"
+];
+
+const wishes = [
+  "أتمنى لك نجاح يطير كليتك",
+  "أتمنى لك ضحكات كثيرة وأيامًا خفيفة. 🩷",
+  "أتمنى تتحقق أمنية مخبيتها بقلبك. ⭐",
+  "أتمنى انك تبقي معاي دوما وابدا🌷",
+  "أتمنى لك راحة بال على سرير كلو مصاري☁️",
+  "أتمنى تكون سنتك مليانة مفاجآت حلوة. 🎀",
+  "أتمنى لك تحصلي صحن شوارما وكتير بطاطا "
+];
+
+let opened = new Set();
+let candlesOut = 0;
+let score = 0;
+let gameInterval = null;
+let spawnInterval = null;
+let gameRunning = false;
+let restInterval = null;
+let restSeconds = 120;
+let envelopeOpened = false;
+
+/* فتح الظرف السري */
+function openSecretEnvelope() {
+  if (envelopeOpened) {
+    go(2);
+    return;
+  }
+
+  envelopeOpened = true;
+
+  const scene = document.getElementById("magicEnvelope");
+  const note = document.getElementById("introNote");
+  const button = document.getElementById("openEnvelopeBtn");
+
+  scene.classList.add("opened");
+  button.disabled = true;
+  button.textContent = "لحظة... الرسالة تنفتح 🩷";
+
+  setTimeout(() => {
+    note.classList.add("visible");
+    celebrate();
+  }, 900);
+
+  setTimeout(() => {
+    button.disabled = false;
+    button.textContent = "يلا اكتشفي المفاجأة! 🗝️";
+    button.classList.remove("open-envelope-btn");
+    button.onclick = () => go(2);
+  }, 2200);
+}
+
+/* التنقل بين الصفحات */
+function go(number) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+
+  const target = document.getElementById("p" + number);
+  if (!target) return;
+
+  target.classList.add("active");
+
+  const bar = document.getElementById("bar");
+  if (bar) {
+    bar.style.width = Math.min((opened.size / 4) * 100, 100) + "%";
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+  sparkleBurst();
+}
+
+/* سؤال عيد الميلاد */
+function birthday(answer) {
+  document.getElementById("welcomeEmoji").textContent =
+    answer ? "🎉🎂🎉" : "🩵🐰🩷";
+
+  document.getElementById("welcomeTitle").textContent =
+    answer ? "كل عام وأنتِ بخير جوجو!" : "مش لازم يكون عيد ميلادك!";
+
+  document.getElementById("welcomeText").textContent =
+    answer
+    ? " اليوم يومك، أتمنى تكون سنتك الجديدة أجمل من كل اللي قبلهاوتدومي لي للابد."
+    : "الأشياء الحلوة مش محتاجة مناسبة، وهذه المفاجأة لك في أي يوم للانك حبي وتستحقي كلشي";
+
+  go(4);
+}
+
+/* زر لا المراوغ */
+let noCount = 0;
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  const text = document.getElementById("noText");
+
+  const phrases = [
+    "متأكدة؟ فكري مرة ثانية 😂",
+    "الزر بدأ يشك في اختياراتك...",
+    "ههههه طيب جربي الزر الثاني 🤭",
+    "خلاص واضح إنك عنيدة!",
+    "هذا الزر أخذ إجازة. اختاري نعم 🩷"
+  ];
+
+  noCount++;
+  text.textContent = phrases[Math.min(noCount - 1,phrases.length - 1)];
+
+  btn.style.transform =
+    `translate(${Math.random()*35-17}px,${Math.random()*20-10}px)`;
+
+  if (noCount >= 5) btn.textContent = "استسلمت 😭";
+}
+
+/* فتح الرسائل */
+function reveal(index) {
+  opened.add(index);
+
+  document.getElementById("letterBox").textContent = messages[index];
+  document.getElementById("letterBox").classList.add("show");
+
+  const bar = document.getElementById("bar");
+  if (bar) bar.style.width = (opened.size / 4 * 100) + "%";
+
+  sparkleBurst();
+}
+
+/* إطفاء الشموع */
+function blow(element) {
+  if (element.classList.contains("off")) return;
+
+  element.classList.add("off");
+  element.textContent = "💨";
+  candlesOut++;
+
+  if (candlesOut >= 3) {
+    document.getElementById("cakeText").textContent =
+      "أمنيّة سعيدة حبي! 🩷✨";
+    celebrate();
+  } else {
+    document.getElementById("cakeText").textContent =
+      "باقي " + (3 - candlesOut) + " شموع!";
+  }
+}
+
+/* لعبة جمع القلوب */
+function startGame() {
+  if (gameRunning) return;
+
+  gameRunning = true;
+  score = 0;
+
+  let time = 15;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("gameResult").textContent = "";
+  document.getElementById("heartArea").innerHTML = "";
+  document.getElementById("gameTimer").textContent = time;
+  document.getElementById("startGame").disabled = true;
+  document.getElementById("startGame").textContent = "يلا اجمعي!";
+
+  spawnInterval = setInterval(() => {
+    if (!gameRunning) return;
+
+    const heart = document.createElement("button");
+    heart.className = "heart";
+    heart.textContent = ["💗","🩷","💖","💕","💘"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random() * 85 + "%";
+
+    heart.onclick = () => {
+      if (!gameRunning) return;
+      score++;
+      document.getElementById("score").textContent = score;
+      heart.remove();
+    };
+
+    document.getElementById("heartArea").appendChild(heart);
+    setTimeout(() => heart.remove(),3500);
+  },550);
+
+  gameInterval = setInterval(() => {
+    time--;
+    document.getElementById("gameTimer").textContent = time;
+
+    if (time <= 0) {
+      clearInterval(gameInterval);
+      clearInterval(spawnInterval);
+      gameRunning = false;
+
+      document.getElementById("startGame").disabled = false;
+      document.getElementById("startGame").textContent = "العبي مرة ثانية";
+
+      document.getElementById("gameResult").textContent =
+        score >= 15
+        ? "واااو! مبدعه ب جمع قلوب 😂🩷"
+        : "جمعتي " + score + " قلب! تستاهليهم كلهم 💗";
+    }
+  },1000);
+}
+
+/* مؤقت الاستراحة */
+function updateRestTimer() {
+  let min = Math.floor(restSeconds / 60);
+  let sec = restSeconds % 60;
+
+  document.getElementById("restTimer").textContent =
+    String(min).padStart(2,"0") + ":" +
+    String(sec).padStart(2,"0");
+}
+
+function startRest() {
+  const btn = document.getElementById("restBtn");
+
+  if (restSeconds <= 0) {
+    restSeconds = 120;
+    updateRestTimer();
+    document.getElementById("restText").textContent =
+      "خذي وقتك وارتاحي شوي 🩷";
+  }
+
+  if (restInterval) {
+    clearInterval(restInterval);
+    restInterval = null;
+    btn.textContent = "كملي الاستراحة";
+    return;
+  }
+
+  btn.textContent = "إيقاف مؤقت";
+
+  restInterval = setInterval(() => {
+    restSeconds--;
+    updateRestTimer();
+
+    if (restSeconds <= 0) {
+      clearInterval(restInterval);
+      restInterval = null;
+
+      document.getElementById("restText").textContent =
+        "خلصت الاستراحة! أتمنى تكوني ارتحتي شوي 🩷";
+
+      btn.textContent = "ابدئي من جديد";
+    }
+  },1000);
+}
+
+/* أمنيات عشوائية */
+function wish() {
+  const item = wishes[Math.floor(Math.random()*wishes.length)];
+  document.getElementById("wishBox").textContent = item;
+  sparkleBurst();
+}
+
+/* الاحتفال */
+function celebrate() {
+  for (let i = 0; i < 28; i++) {
+    setTimeout(() => {
+      const el = document.createElement("div");
+      el.className = "sparkle";
+      el.textContent = ["✨","💗","🩵","🌸","🎀","⭐"][Math.floor(Math.random()*6)];
+      el.style.left = Math.random()*100 + "vw";
+      el.style.top = (35 + Math.random()*50) + "vh";
+      el.style.fontSize = (18 + Math.random()*20) + "px";
+
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(),900);
+    },i*35);
+  }
+}
+
+/* لمعات عند الانتقال */
+function sparkleBurst() {
+  for (let i = 0; i < 5; i++) {
+    const el = document.createElement("div");
+    el.className = "sparkle";
+    el.textContent = ["✦","♡","✨"][Math.floor(Math.random()*3)];
+    el.style.left = Math.random()*100 + "vw";
+    el.style.top = Math.random()*100 + "vh";
+    el.style.color = "#e9a3c2";
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(),800);
+  }
+}
+
+/* نجوم وقلوب تطفو بالخلفية */
+function createFloaties() {
+  const sky = document.getElementById("sky");
+  const symbols = ["♡","✧","☁️","🩵","🌸","✦"];
+
+  for (let i = 0; i < 22; i++) {
+    const item = document.createElement("span");
+    item.className = "floaty";
+    item.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    item.style.left = Math.random()*100 + "%";
+    item.style.animationDuration = (9 + Math.random()*13) + "s";
+    item.style.animationDelay = (Math.random()*12) + "s";
+    item.style.fontSize = (13 + Math.random()*17) + "px";
+
+    sky.appendChild(item);
+  }
+}
+
+createFloaties();
+</script>
+</body>
+</html>
